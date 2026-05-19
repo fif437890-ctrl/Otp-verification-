@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NILADRI CONFIG</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#050816;
+overflow:hidden;
+}
+
+/* Animated background */
+
+.bg1,
+.bg2{
+position:absolute;
+border-radius:50%;
+filter:blur(120px);
+animation:float 8s infinite alternate;
+}
+
+.bg1{
+width:350px;
+height:350px;
+background:#ff00c8;
+top:-100px;
+left:-80px;
+opacity:0.35;
+}
+
+.bg2{
+width:350px;
+height:350px;
+background:#00d9ff;
+bottom:-100px;
+right:-80px;
+opacity:0.35;
+animation-delay:2s;
+}
+
+@keyframes float{
+
+from{
+transform:translateY(0px);
+}
+
+to{
+transform:translateY(40px);
+}
+
+}
+
+/* Main card */
+
+.card{
+
+position:relative;
+
+width:360px;
+
+padding:35px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,0.05);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,0.08);
+
+box-shadow:
+0 0 35px rgba(0,0,0,0.45);
+
+text-align:center;
+
+z-index:2;
+}
+
+/* Logo */
+
+.logo{
+
+width:95px;
+height:95px;
+
+margin:auto;
+
+border-radius:24px;
+
+background:linear-gradient(135deg,#ff00c8,#7c3aed);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:38px;
+color:white;
+
+box-shadow:
+0 0 30px rgba(255,0,200,0.5);
+
+margin-bottom:24px;
+}
+
+/* Title */
+
+.title{
+font-size:30px;
+color:white;
+font-weight:700;
+letter-spacing:3px;
+}
+
+.sub{
+margin-top:8px;
+font-size:11px;
+color:#94a3b8;
+letter-spacing:2px;
+}
+
+/* OTP Box */
+
+.otp-box{
+
+margin-top:30px;
+
+height:150px;
+
+border-radius:26px;
+
+background:#0f172a;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+border:1px solid rgba(255,255,255,0.08);
+
+box-shadow:
+inset 0 0 20px rgba(255,255,255,0.03),
+0 0 25px rgba(0,0,0,0.4);
+}
+
+.otp{
+
+font-size:58px;
+font-weight:700;
+
+color:white;
+
+letter-spacing:12px;
+
+text-shadow:
+0 0 18px rgba(255,255,255,0.35);
+}
+
+.valid{
+
+margin-top:12px;
+
+font-size:11px;
+
+color:#22c55e;
+
+letter-spacing:1px;
+}
+
+/* Copy button */
+
+button{
+
+width:100%;
+
+margin-top:30px;
+
+padding:16px;
+
+border:none;
+
+border-radius:18px;
+
+background:linear-gradient(90deg,#ff00c8,#7c3aed);
+
+color:white;
+
+font-size:15px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.3s;
+
+box-shadow:
+0 0 20px rgba(168,85,247,0.45);
+}
+
+button:hover{
+
+transform:scale(1.03);
+
+}
+
+/* Footer */
+
+.footer{
+
+margin-top:24px;
+
+font-size:10px;
+
+color:#64748b;
+
+letter-spacing:2px;
+}
+
+.online{
+
+margin-top:14px;
+
+font-size:11px;
+
+color:#22c55e;
+
+text-shadow:0 0 10px #22c55e;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg1"></div>
+<div class="bg2"></div>
+
+<div class="card">
+
+<div class="logo">
+⚡
+</div>
+
+<div class="title">
+NILADRI CONFIG
+</div>
+
+<div class="sub">
+SECURE DEVICE AUTH SYSTEM
+</div>
+
+<div class="otp-box">
+
+<div class="otp" id="otp">
+0000
+</div>
+
+<div class="valid">
+VALID FOR 24 HOURS
+</div>
+
+</div>
+
+<button onclick="copyOTP()">
+COPY OTP
+</button>
+
+<div class="online">
+● SERVER CONNECTED
+</div>
+
+<div class="footer">
+NILADRI CONFIG SECURITY SYSTEM
+</div>
+
+</div>
+
+<script>
+
+// ===== DEVICE BASED 24H OTP =====
+
+let device =
+navigator.userAgent +
+screen.width +
+screen.height +
+navigator.language;
+
+// Current Date
+let date = new Date();
+
+let today =
+date.getFullYear() +
+(date.getMonth()+1) +
+date.getDate();
+
+// Final seed
+let seed = device + today;
+
+// Hash function
+let hash = 0;
+
+for(let i = 0; i < seed.length; i++){
+
+hash =
+((hash << 5) - hash) +
+seed.charCodeAt(i);
+
+hash |= 0;
+
+}
+
+// Final 4 digit OTP
+let otp =
+Math.abs(hash % 9000) + 1000;
+
+// Show OTP
+document.getElementById("otp").innerText = otp;
+
+// ===== COPY OTP =====
+
+function copyOTP(){
+
+let textArea =
+document.createElement("textarea");
+
+textArea.value = otp;
+
+document.body.appendChild(textArea);
+
+textArea.select();
+
+document.execCommand("copy");
+
+document.body.removeChild(textArea);
+
+// Button text change
+
+let btn =
+document.querySelector("button");
+
+btn.innerText = "COPIED ✓";
+
+setTimeout(()=>{
+
+btn.innerText = "COPY OTP";
+
+},1500);
+
+}
+
+</script>
